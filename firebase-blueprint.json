@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "Expense": {
+      "title": "Expense",
+      "description": "A user-logged expense transaction stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching Firebase Auth UID."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Expense monetary amount (> 0)."
+        },
+        "currencyCode": {
+          "type": "string",
+          "description": "ISO 4217 currency code (e.g. USD, SAR, AED, EUR)."
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Category identifier (food, transport, shopping, housing, health, entertainment, education, utilities, savings, other)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional descriptive note for the expense."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["CASH", "CARD", "WALLET"],
+          "description": "Payment instrument used."
+        },
+        "recurrence": {
+          "type": "string",
+          "enum": ["NONE", "DAILY", "WEEKLY", "MONTHLY"],
+          "description": "Recurring schedule interval."
+        },
+        "dateEpochMillis": {
+          "type": "integer",
+          "description": "Transaction date in UTC epoch milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "amount",
+        "currencyCode",
+        "categoryId",
+        "paymentMethod",
+        "recurrence",
+        "dateEpochMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Monthly budget limit either overall or per category.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching Firebase Auth UID."
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Category ID or 'overall' for total monthly budget."
+        },
+        "limitAmount": {
+          "type": "number",
+          "description": "Monthly budget cap amount (>= 0)."
+        },
+        "currencyCode": {
+          "type": "string",
+          "description": "ISO 4217 currency code."
+        },
+        "autoResetMonthly": {
+          "type": "boolean",
+          "description": "Whether the budget resets automatically each calendar month."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "categoryId",
+        "limitAmount",
+        "currencyCode",
+        "autoResetMonthly",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "User-scoped expense records."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "User-scoped monthly overall and category budgets."
+    }
+  }
+}

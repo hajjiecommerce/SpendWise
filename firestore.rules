@@ -1,0 +1,140 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidExpense(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.amount is number &&
+             data.amount > 0 &&
+             data.amount <= 100000000 &&
+             data.currencyCode is string &&
+             data.currencyCode.size() >= 3 &&
+             data.currencyCode.size() <= 5 &&
+             data.categoryId is string &&
+             data.categoryId.size() >= 1 &&
+             data.categoryId.size() <= 50 &&
+             (!('note' in data) || data.note == null || (data.note is string && data.note.size() <= 300)) &&
+             data.paymentMethod in ['CASH', 'CARD', 'WALLET'] &&
+             data.recurrence in ['NONE', 'DAILY', 'WEEKLY', 'MONTHLY'] &&
+             data.dateEpochMillis is int &&
+             data.dateEpochMillis >= 0;
+    }
+
+    function isValidBudget(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.categoryId is string &&
+             data.categoryId.size() >= 1 &&
+             data.categoryId.size() <= 50 &&
+             data.limitAmount is number &&
+             data.limitAmount >= 0 &&
+             data.limitAmount <= 100000000 &&
+             data.currencyCode is string &&
+             data.currencyCode.size() >= 3 &&
+             data.currencyCode.size() <= 5 &&
+             data.autoResetMonthly is bool;
+    }
+
+    match /users/{userId}/expenses/{expenseId} {
+      allow get: if isOwner(userId) && isValidId(expenseId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(expenseId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'amount', 'currencyCode', 'categoryId',
+                         'paymentMethod', 'recurrence', 'dateEpochMillis',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'amount', 'currencyCode', 'categoryId', 'note',
+                         'paymentMethod', 'recurrence', 'dateEpochMillis',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidExpense(incoming(), userId) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time;
+
+      allow update: if isOwner(userId) &&
+                       isValidId(expenseId) &&
+                       isValidExpense(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'amount', 'currencyCode', 'categoryId', 'note',
+                         'paymentMethod', 'recurrence', 'dateEpochMillis', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(expenseId);
+    }
+
+    match /users/{userId}/budgets/{budgetId} {
+      allow get: if isOwner(userId) && isValidId(budgetId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(budgetId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'categoryId', 'limitAmount', 'currencyCode',
+                         'autoResetMonthly', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'categoryId', 'limitAmount', 'currencyCode',
+                         'autoResetMonthly', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidBudget(incoming(), userId) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time;
+
+      allow update: if isOwner(userId) &&
+                       isValidId(budgetId) &&
+                       isValidBudget(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().categoryId == existing().categoryId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'limitAmount', 'currencyCode', 'autoResetMonthly', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(budgetId);
+    }
+  }
+}

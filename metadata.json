@@ -1,0 +1,6 @@
+{
+  "name": "SpendWise",
+  "description": "A modern Material 3 expense tracker and budget manager with bilingual English/Arabic support, analytics, recurring expenses, and AI spending insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

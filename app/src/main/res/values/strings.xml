@@ -1,0 +1,175 @@
+<resources>
+    <string name="app_name">SpendWise</string>
+
+    <!-- Auth -->
+    <string name="auth_headline">Master Every Dirham &amp; Dollar</string>
+    <string name="auth_subtitle">Smart expense tracking, live category budgets, and AI spending insights synced securely to your Google account.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_try_guest">Try App Before Signing In</string>
+    <string name="auth_try_guest_note">Explore all features locally with sample data</string>
+    <string name="auth_privacy_note">Your financial records are encrypted and isolated to your account.</string>
+
+    <!-- Trial Mode & Currency Base -->
+    <string name="currency_base_usd_badge">Base: 1 USD</string>
+    <string name="currency_base_unit_label">Base Currency (1.00 USD)</string>
+    <string name="trial_banner_title">Trial Mode — Saved on device only</string>
+    <string name="trial_banner_cta">Sign In</string>
+    <string name="trial_account_title">Guest Trial Mode</string>
+    <string name="trial_account_subtitle">Sign in with Google to save &amp; sync your data in the cloud</string>
+    <string name="trial_exit_button">Back to Welcome</string>
+    <string name="trial_synced_msg">Synced %1$d trial expenses to your Google account</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_expenses">Expenses</string>
+    <string name="nav_statistics">Stats</string>
+    <string name="nav_budgets">Budgets</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="greeting_morning">Good Morning, %1$s</string>
+    <string name="greeting_afternoon">Good Afternoon, %1$s</string>
+    <string name="greeting_evening">Good Evening, %1$s</string>
+    <string name="dashboard_monthly_budget">Monthly Budget</string>
+    <string name="dashboard_spent">Spent</string>
+    <string name="dashboard_budget">Budget</string>
+    <string name="dashboard_remaining">Remaining</string>
+    <string name="dashboard_no_budget_set">No monthly budget set</string>
+    <string name="dashboard_set_budget_cta">Set Budget</string>
+    <string name="dashboard_category_breakdown">Spending Breakdown</string>
+    <string name="dashboard_recent_transactions">Recent Transactions</string>
+    <string name="dashboard_view_all">View All</string>
+    <string name="dashboard_ai_insights">AI Spending Insights</string>
+    <string name="dashboard_ai_refresh">Analyze Spending</string>
+    <string name="dashboard_ai_loading">Analyzing your spending habits…</string>
+    <string name="dashboard_ai_empty">Tap Analyze Spending to receive personalized AI tips based on your transactions.</string>
+    <string name="dashboard_budget_warning_80">Alert: You have used %1$d%% of your monthly budget.</string>
+    <string name="fab_add_expense">Add Expense</string>
+
+    <!-- Add / Edit Expense Sheet -->
+    <string name="sheet_add_expense">Add Expense</string>
+    <string name="sheet_edit_expense">Edit Expense</string>
+    <string name="field_amount">Amount</string>
+    <string name="field_currency">Currency</string>
+    <string name="field_category">Category</string>
+    <string name="field_date">Date</string>
+    <string name="field_note">Note (Optional)</string>
+    <string name="field_note_hint">Coffee, groceries, ride…</string>
+    <string name="field_payment_method">Payment Method</string>
+    <string name="field_recurrence">Repeat Schedule</string>
+    <string name="payment_cash">Cash</string>
+    <string name="payment_card">Card</string>
+    <string name="payment_wallet">Wallet</string>
+    <string name="recurrence_none">One-time</string>
+    <string name="recurrence_daily">Daily</string>
+    <string name="recurrence_weekly">Weekly</string>
+    <string name="recurrence_monthly">Monthly</string>
+    <string name="action_save">Save Expense</string>
+    <string name="action_update">Update Expense</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="error_invalid_amount">Enter an amount greater than 0</string>
+    <string name="expense_saved_message">Expense saved!</string>
+
+    <!-- Expenses List -->
+    <string name="expenses_title">Expenses</string>
+    <string name="search_expenses_hint">Search notes, categories, amounts…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_this_week">This Week</string>
+    <string name="filter_this_month">This Month</string>
+    <string name="filter_custom">Custom Range</string>
+    <string name="expenses_empty_title">No expenses found</string>
+    <string name="expenses_empty_subtitle">Tap + to log your first expense or adjust your filters.</string>
+    <string name="expense_deleted_undo">Expense deleted</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_repeat_next">Log Next</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statistics &amp; Reports</string>
+    <string name="stats_weekly_trend">Weekly Spending (Last 7 Days)</string>
+    <string name="stats_category_distribution">Category Distribution</string>
+    <string name="stats_monthly_comparison">Monthly Comparison</string>
+    <string name="stats_this_month">This Month</string>
+    <string name="stats_last_month">Last Month</string>
+    <string name="stats_top_category">Top Spending Category</string>
+    <string name="stats_export_csv">Export CSV</string>
+    <string name="stats_export_pdf">Export PDF</string>
+    <string name="stats_empty">Log expenses to unlock charts and comparisons.</string>
+    <string name="export_success">Report exported successfully</string>
+    <string name="export_error">Could not export file</string>
+
+    <!-- Budgets -->
+    <string name="budgets_title">Budget Management</string>
+    <string name="budgets_overall_title">Total Monthly Budget</string>
+    <string name="budgets_category_section">Category Budgets</string>
+    <string name="budgets_auto_reset">Monthly Auto-Reset</string>
+    <string name="budgets_auto_reset_desc">Automatically reset progress on the 1st of every month</string>
+    <string name="budgets_warning_badge">80%+ Warning</string>
+    <string name="budgets_exceeded_badge">Over Budget</string>
+    <string name="budgets_set_limit">Set Limit</string>
+    <string name="budgets_edit_limit">Edit Budget</string>
+    <string name="budgets_limit_label">Monthly Limit (%1$s)</string>
+    <string name="budgets_spent_of">%1$s of %2$s</string>
+    <string name="budgets_not_set">No limit set</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_currency">Primary Currency</string>
+    <string name="settings_currency_search">Search currency code or name…</string>
+    <string name="settings_language">Language</string>
+    <string name="lang_system">System Default</string>
+    <string name="lang_english">English (LTR)</string>
+    <string name="lang_arabic">العربية (RTL)</string>
+    <string name="settings_theme">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_notifications">Daily Reminder</string>
+    <string name="settings_reminder_time">Reminder Time</string>
+    <string name="settings_security">Security</string>
+    <string name="settings_pin_lock">App PIN Lock</string>
+    <string name="settings_biometric">Fingerprint / Device Pattern</string>
+    <string name="settings_biometric_desc">Secure with fingerprint or device pattern/PIN</string>
+    <string name="settings_lock_now">Lock App Now</string>
+    <string name="settings_biometric_confirm">Verify your fingerprint or device pattern to enable lock</string>
+    <string name="settings_set_pin">Set 4-Digit PIN</string>
+    <string name="settings_enter_pin">Enter 4-digit PIN</string>
+    <string name="settings_data">Backup &amp; Data</string>
+    <string name="settings_backup_json">Save JSON Backup Locally</string>
+    <string name="settings_backup_json_desc">Export expenses and budgets as a standard JSON file</string>
+    <string name="settings_share_backup_json">Share JSON Backup</string>
+    <string name="settings_share_backup_desc">Send JSON backup to Drive, email, or another app</string>
+    <string name="settings_restore_json">Restore JSON Backup</string>
+    <string name="settings_restore_json_desc">Import expenses and budgets from a saved JSON file</string>
+    <string name="share_backup_chooser_title">Share Financial Backup (JSON)</string>
+    <string name="settings_clear_all">Clear All Data</string>
+    <string name="settings_clear_confirm_title">Clear all expenses and budgets?</string>
+    <string name="settings_clear_confirm_body">This permanently removes your cloud expenses and budget targets. This action cannot be undone.</string>
+    <string name="backup_restored_count">Restored %1$d items from backup</string>
+    <string name="data_cleared_msg">All data cleared</string>
+
+    <!-- Lock Screen -->
+    <string name="lock_title">SpendWise Locked</string>
+    <string name="lock_subtitle">Use your fingerprint, device pattern, or app PIN to continue</string>
+    <string name="lock_biometric_prompt_subtitle">Confirm your fingerprint or device screen lock pattern</string>
+    <string name="lock_wrong_pin">Incorrect PIN. Try again.</string>
+    <string name="lock_use_biometric">Unlock with Fingerprint or Pattern</string>
+    <string name="lock_biometric_failed">Not recognized. Please try again.</string>
+    <string name="lock_biometric_none_enrolled">No fingerprint or screen lock pattern is configured on this device.</string>
+    <string name="lock_biometric_unavailable">Biometric and device credential lock are unavailable on this device.</string>
+    <string name="lock_open_device_settings">Open Security Settings</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_description">Shows today\'s total spending at a glance.</string>
+    <string name="widget_today_label">Spent Today</string>
+    <string name="notif_budget_title">Budget Alert (%1$d%%)</string>
+    <string name="notif_budget_body">You have spent %1$s out of your %2$s monthly budget.</string>
+    <string name="notif_reminder_title">Log Today\'s Expenses</string>
+    <string name="notif_reminder_body">Keep your budget on track by recording today\'s purchases.</string>
+    <string name="retry">Retry</string>
+    <string name="developer_footer">Developed by شادي سامي حجي • Chadihajji@gmail.com</string>
+</resources>

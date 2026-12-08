@@ -1,0 +1,175 @@
+<resources>
+    <string name="app_name">مصاريف</string>
+
+    <!-- Auth -->
+    <string name="auth_headline">تحكم في كل قرش وميزانية</string>
+    <string name="auth_subtitle">تتبع ذكي للمصاريف، ميزانيات فورية لكل فئة، ونصائح ذكاء اصطناعي متزامنة بأمان مع حساب جوجل.</string>
+    <string name="auth_sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="auth_signing_in">جارٍ تسجيل الدخول…</string>
+    <string name="auth_try_guest">جرب التطبيق قبل تسجيل الدخول</string>
+    <string name="auth_try_guest_note">استكشف جميع الميزات محلياً مع بيانات تجريبية</string>
+    <string name="auth_privacy_note">بياناتك المالية مشفرة ومعزولة لحسابك الشخصي فقط.</string>
+
+    <!-- Trial Mode & Currency Base -->
+    <string name="currency_base_usd_badge">العملة الأساسية: 1 دولار</string>
+    <string name="currency_base_unit_label">العملة الأساسية (1.00 دولار أمريكي)</string>
+    <string name="trial_banner_title">وضع التجربة — الحفظ على الجهاز فقط</string>
+    <string name="trial_banner_cta">تسجيل الدخول</string>
+    <string name="trial_account_title">وضع التجربة الحرة</string>
+    <string name="trial_account_subtitle">سجّل الدخول بحساب Google لحفظ بياناتك ومزامنتها سحابياً</string>
+    <string name="trial_exit_button">شاشة الدخول</string>
+    <string name="trial_synced_msg">تمت مزامنة %1$d مصروفاً من التجربة لحسابك</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">الرئيسية</string>
+    <string name="nav_expenses">المصاريف</string>
+    <string name="nav_statistics">الإحصائيات</string>
+    <string name="nav_budgets">الميزانية</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Dashboard -->
+    <string name="greeting_morning">صباح الخير، %1$s</string>
+    <string name="greeting_afternoon">مساء الخير، %1$s</string>
+    <string name="greeting_evening">مساء النور، %1$s</string>
+    <string name="dashboard_monthly_budget">الميزانية الشهرية</string>
+    <string name="dashboard_spent">المصروف</string>
+    <string name="dashboard_budget">الميزانية</string>
+    <string name="dashboard_remaining">المتبقي</string>
+    <string name="dashboard_no_budget_set">لم يتم تحديد ميزانية شهرية</string>
+    <string name="dashboard_set_budget_cta">تحديد الميزانية</string>
+    <string name="dashboard_category_breakdown">توزيع المصاريف</string>
+    <string name="dashboard_recent_transactions">أحدث المعاملات</string>
+    <string name="dashboard_view_all">عرض الكل</string>
+    <string name="dashboard_ai_insights">تحليلات الذكاء الاصطناعي</string>
+    <string name="dashboard_ai_refresh">تحليل الإنفاق</string>
+    <string name="dashboard_ai_loading">جارٍ تحليل عادات الإنفاق…</string>
+    <string name="dashboard_ai_empty">اضغط على تحليل الإنفاق للحصول على نصائح مخصصة بناءً على مصاريفك.</string>
+    <string name="dashboard_budget_warning_80">تنبيه: لقد استهلكت %1$d%% من ميزانيتك الشهرية.</string>
+    <string name="fab_add_expense">إضافة مصروف</string>
+
+    <!-- Add / Edit Expense Sheet -->
+    <string name="sheet_add_expense">إضافة مصروف</string>
+    <string name="sheet_edit_expense">تعديل المصروف</string>
+    <string name="field_amount">المبلغ</string>
+    <string name="field_currency">العملة</string>
+    <string name="field_category">الفئة</string>
+    <string name="field_date">التاريخ</string>
+    <string name="field_note">ملاحظة (اختياري)</string>
+    <string name="field_note_hint">قهوة، بقالة، مواصلات…</string>
+    <string name="field_payment_method">طريقة الدفع</string>
+    <string name="field_recurrence">التكرار التلقائي</string>
+    <string name="payment_cash">نقدي</string>
+    <string name="payment_card">بطاقة</string>
+    <string name="payment_wallet">محفظة</string>
+    <string name="recurrence_none">مرة واحدة</string>
+    <string name="recurrence_daily">يومي</string>
+    <string name="recurrence_weekly">أسبوعي</string>
+    <string name="recurrence_monthly">شهري</string>
+    <string name="action_save">حفظ المصروف</string>
+    <string name="action_update">تحديث المصروف</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="error_invalid_amount">أدخل مبلغاً أكبر من 0</string>
+    <string name="expense_saved_message">تم حفظ المصروف!</string>
+
+    <!-- Expenses List -->
+    <string name="expenses_title">سجل المصاريف</string>
+    <string name="search_expenses_hint">ابحث في الملاحظات أو الفئات أو المبالغ…</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_this_week">هذا الأسبوع</string>
+    <string name="filter_this_month">هذا الشهر</string>
+    <string name="filter_custom">نطاق مخصص</string>
+    <string name="expenses_empty_title">لا توجد مصاريف</string>
+    <string name="expenses_empty_subtitle">اضغط + لتسجيل أول مصروف أو قم بتعديل الفلاتر.</string>
+    <string name="expense_deleted_undo">تم حذف المصروف</string>
+    <string name="action_undo">تراجع</string>
+    <string name="action_repeat_next">تسجيل التالي</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">الإحصائيات والتقارير</string>
+    <string name="stats_weekly_trend">الإنفاق الأسبوعي (آخر 7 أيام)</string>
+    <string name="stats_category_distribution">توزيع الفئات</string>
+    <string name="stats_monthly_comparison">مقارنة شهرية</string>
+    <string name="stats_this_month">هذا الشهر</string>
+    <string name="stats_last_month">الشهر الماضي</string>
+    <string name="stats_top_category">أعلى فئة إنفاقاً</string>
+    <string name="stats_export_csv">تصدير CSV</string>
+    <string name="stats_export_pdf">تصدير PDF</string>
+    <string name="stats_empty">سجل بعض المصاريف لعرض الرسوم البيانية والمقارنات.</string>
+    <string name="export_success">تم تصدير التقرير بنجاح</string>
+    <string name="export_error">تعذر تصدير الملف</string>
+
+    <!-- Budgets -->
+    <string name="budgets_title">إدارة الميزانية</string>
+    <string name="budgets_overall_title">الميزانية الشهرية الإجمالية</string>
+    <string name="budgets_category_section">ميزانية كل فئة</string>
+    <string name="budgets_auto_reset">إعادة تعيين شهرية تلقائية</string>
+    <string name="budgets_auto_reset_desc">إعادة ضبط التقدم تلقائياً في بداية كل شهر</string>
+    <string name="budgets_warning_badge">تحذير +80%</string>
+    <string name="budgets_exceeded_badge">تجاوز الميزانية</string>
+    <string name="budgets_set_limit">تحديد حد</string>
+    <string name="budgets_edit_limit">تعديل الميزانية</string>
+    <string name="budgets_limit_label">الحد الشهري (%1$s)</string>
+    <string name="budgets_spent_of">%1$s من %2$s</string>
+    <string name="budgets_not_set">غير محدد</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_account">الحساب</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_currency">العملة الأساسية</string>
+    <string name="settings_currency_search">ابحث عن رمز أو اسم العملة…</string>
+    <string name="settings_language">اللغة</string>
+    <string name="lang_system">لغة النظام</string>
+    <string name="lang_english">English (LTR)</string>
+    <string name="lang_arabic">العربية (RTL)</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="settings_dynamic_color">ألوان Material You الديناميكية</string>
+    <string name="settings_notifications">التنبيهات اليومية</string>
+    <string name="settings_reminder_time">وقت التذكير</string>
+    <string name="settings_security">الأمان</string>
+    <string name="settings_pin_lock">قفل برمز PIN</string>
+    <string name="settings_biometric">البصمة / نمط الجهاز</string>
+    <string name="settings_biometric_desc">حماية عبر بصمة الإصبع أو نمط/رمز شاشة الجهاز</string>
+    <string name="settings_lock_now">قفل التطبيق الآن</string>
+    <string name="settings_biometric_confirm">تحقق عبر البصمة أو نمط الجهاز لتفعيل القفل</string>
+    <string name="settings_set_pin">تعيين رمز من 4 أرقام</string>
+    <string name="settings_enter_pin">أدخل رمز PIN (4 أرقام)</string>
+    <string name="settings_data">النسخ الاحتياطي والبيانات</string>
+    <string name="settings_backup_json">حفظ نسخة JSON محلياً</string>
+    <string name="settings_backup_json_desc">تصدير المصاريف والميزانيات كملف JSON قياسي على جهازك</string>
+    <string name="settings_share_backup_json">مشاركة نسخة JSON الاحتياطية</string>
+    <string name="settings_share_backup_desc">إرسال ملف JSON إلى Google Drive أو البريد أو أي تطبيق</string>
+    <string name="settings_restore_json">استعادة نسخة JSON</string>
+    <string name="settings_restore_json_desc">استيراد المصاريف والميزانيات من ملف JSON محفوظ</string>
+    <string name="share_backup_chooser_title">مشاركة النسخة الاحتياطية المالية (JSON)</string>
+    <string name="settings_clear_all">مسح جميع البيانات</string>
+    <string name="settings_clear_confirm_title">هل تريد مسح جميع المصاريف والميزانيات؟</string>
+    <string name="settings_clear_confirm_body">سيؤدي ذلك إلى حذف جميع المصاريف والميزانيات نهائياً ولا يمكن التراجع عنه.</string>
+    <string name="backup_restored_count">تمت استعادة %1$d عنصراً</string>
+    <string name="data_cleared_msg">تم مسح جميع البيانات</string>
+
+    <!-- Lock Screen -->
+    <string name="lock_title">التطبيق مقفل</string>
+    <string name="lock_subtitle">استخدم البصمة أو نمط الجهاز أو رمز PIN للمتابعة</string>
+    <string name="lock_biometric_prompt_subtitle">تحقق باستخدام بصمة الإصبع أو نمط قفل الشاشة</string>
+    <string name="lock_wrong_pin">رمز PIN غير صحيح. حاول مرة أخرى.</string>
+    <string name="lock_use_biometric">فتح بالبصمة أو نمط الجهاز</string>
+    <string name="lock_biometric_failed">لم يتم التحقق. يرجى المحاولة مرة أخرى.</string>
+    <string name="lock_biometric_none_enrolled">لا توجد بصمة أو نمط قفل شاشة مفعّل على هذا الجهاز.</string>
+    <string name="lock_biometric_unavailable">القفل بالبصمة أو بيانات الجهاز غير متاح على هذا الجهاز.</string>
+    <string name="lock_open_device_settings">فتح إعدادات الأمان</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_description">يعرض إجمالي إنفاق اليوم بنظرة سريعة.</string>
+    <string name="widget_today_label">إنفاق اليوم</string>
+    <string name="notif_budget_title">تنبيه الميزانية (%1$d%%)</string>
+    <string name="notif_budget_body">لقد أنفقت %1$s من ميزانيتك الشهرية البالغة %2$s.</string>
+    <string name="notif_reminder_title">سجّل مصاريف اليوم</string>
+    <string name="notif_reminder_body">حافظ على ميزانيتك بتسجيل مشتريات اليوم.</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="developer_footer">تطوير: شادي سامي حجي • Chadihajji@gmail.com</string>
+</resources>
