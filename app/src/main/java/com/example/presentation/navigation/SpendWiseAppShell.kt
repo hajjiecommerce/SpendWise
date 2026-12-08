@@ -57,6 +57,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
@@ -79,6 +80,7 @@ import com.example.data.repository.FirestoreExpenseRepository
 import com.example.data.repository.LocalTrialBudgetRepository
 import com.example.data.repository.LocalTrialExpenseRepository
 import com.example.data.repository.LocalTrialStore
+import com.example.domain.model.AppLanguage
 import com.example.domain.model.CurrencyCatalog
 import com.example.domain.model.Expense
 import com.example.domain.repository.BudgetRepository
@@ -89,6 +91,7 @@ import com.example.presentation.add_expense.AddExpenseViewModel
 import com.example.presentation.auth.signOutUser
 import com.example.presentation.budget.BudgetScreen
 import com.example.presentation.budget.BudgetViewModel
+import com.example.presentation.components.LanguageSwitcherChip
 import com.example.presentation.components.UiState
 import com.example.presentation.dashboard.DashboardScreen
 import com.example.presentation.dashboard.DashboardViewModel
@@ -156,7 +159,9 @@ fun SpendWiseAppShell(
             FirestoreBudgetRepository(FirebaseFirestore.getInstance(databaseId))
         }
     }
-    val insightsRepo = remember { FirebaseAiInsightsRepository() }
+    val insightsRepo = remember(preferencesRepository) {
+        FirebaseAiInsightsRepository(preferencesRepository)
+    }
 
     val refreshWidgetCallback = remember(app) {
         { SpendWiseWidgetProvider.refreshAll(app) }
@@ -411,6 +416,29 @@ fun SpendWiseAppShell(
             }
 
             Column(modifier = Modifier.weight(1f).fillMaxSize()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.app_name),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    LanguageSwitcherChip(
+                        isArabic = isArabic,
+                        onToggle = { nextLanguage: AppLanguage ->
+                            scope.launch {
+                                preferencesRepository.updateLanguage(nextLanguage.code)
+                            }
+                        }
+                    )
+                }
+
                 if (isGuestMode) {
                     Surface(
                         color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f),

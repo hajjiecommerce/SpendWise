@@ -37,10 +37,17 @@ interface PreferencesRepository {
     suspend fun updateBiometricLock(enabled: Boolean)
     suspend fun updateLastBudgetAlertMonthKey(monthKey: String)
     suspend fun updateWidgetTodayTotal(formattedTodayTotal: String, currencyCode: String)
+    suspend fun updateApiConfig(
+        mode: ApiProviderModeProxy,
+        apiKey: String,
+        baseUrl: String,
+        model: String
+    )
     suspend fun clearPreferences()
 }
 
 typealias ThemeModeProxy = com.example.domain.model.ThemeMode
+typealias ApiProviderModeProxy = com.example.domain.model.ApiProviderMode
 
 /** Repository contract for AI-powered spending insights. */
 interface InsightsRepository {

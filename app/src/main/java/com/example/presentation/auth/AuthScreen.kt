@@ -24,12 +24,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -62,6 +60,7 @@ import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.NoCredentialException
 import com.example.R
 import com.example.domain.model.AppLanguage
+import com.example.presentation.components.LanguageSwitcherSelector
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
@@ -242,28 +241,13 @@ fun AuthScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Quick language switcher pill (EN / AR)
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Language,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(18.dp)
-                )
-                FilterChip(
-                    selected = currentLanguage != AppLanguage.ARABIC,
-                    onClick = { onLanguageChange(AppLanguage.ENGLISH.code) },
-                    label = { Text("English") }
-                )
-                FilterChip(
-                    selected = currentLanguage == AppLanguage.ARABIC,
-                    onClick = { onLanguageChange(AppLanguage.ARABIC.code) },
-                    label = { Text("العربية") }
-                )
-            }
+            // Quick language switcher (EN / AR)
+            LanguageSwitcherSelector(
+                currentLanguage = currentLanguage,
+                onLanguageSelected = { selected -> onLanguageChange(selected.code) },
+                includeSystemOption = false,
+                modifier = Modifier.widthIn(max = 300.dp)
+            )
 
             Spacer(Modifier.height(20.dp))
 

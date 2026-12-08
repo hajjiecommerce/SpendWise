@@ -172,4 +172,29 @@
     <string name="notif_reminder_body">حافظ على ميزانيتك بتسجيل مشتريات اليوم.</string>
     <string name="retry">إعادة المحاولة</string>
     <string name="developer_footer">تطوير: شادي سامي حجي • Chadihajji@gmail.com</string>
+    <string name="cd_switch_to_arabic">تبديل لغة التطبيق إلى العربية</string>
+    <string name="cd_switch_to_english">تبديل لغة التطبيق إلى الإنجليزية</string>
+
+    <!-- API & Integrations -->
+    <string name="settings_api_section">إعدادات الـ API والربط</string>
+    <string name="settings_api_title">مزود الذكاء الاصطناعي ومفتاح API</string>
+    <string name="settings_api_builtin_desc">يعمل بالذكاء الاصطناعي المدمج (لا يتطلب مفتاحاً)</string>
+    <string name="settings_api_custom_desc">%1$s • المفتاح: %2$s</string>
+    <string name="api_sheet_title">إعدادات مفتاح الـ API</string>
+    <string name="api_provider_label">اختر المزود</string>
+    <string name="api_mode_builtin">المدمج</string>
+    <string name="api_mode_gemini">Gemini API</string>
+    <string name="api_mode_openai">OpenAI API</string>
+    <string name="api_builtin_info">يعمل تحليل الإنفاق تلقائياً عبر Firebase App Check بأمان دون الحاجة لإدخال مفتاح API شخصي، ويمكنك إضافة مفتاحك الخاص اختيارياً.</string>
+    <string name="api_key_label">مفتاح الـ API</string>
+    <string name="api_base_url_label">رابط الخادم (HTTPS)</string>
+    <string name="api_model_label">اسم النموذج (اختياري)</string>
+    <string name="api_invalid_https_url">أدخل رابط https:// عاماً وصالحاً</string>
+    <string name="api_local_privacy_note">يُحفظ المفتاح محلياً على جهازك فقط ولا يُدرج في النسخ الاحتياطية.</string>
+    <string name="api_test_connection">فحص الاتصال</string>
+    <string name="api_testing">جارٍ الفحص…</string>
+    <string name="api_remove_key">حذف المفتاح</string>
+    <string name="api_saved_msg">تم تحديث إعدادات الـ API</string>
+    <string name="api_cleared_msg">تمت العودة للوضع المدمج</string>
+    <string name="api_toggle_key_visibility">إظهار أو إخفاء مفتاح API</string>
 </resources>

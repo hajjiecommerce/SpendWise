@@ -75,14 +75,15 @@ class MainActivity : FragmentActivity() {
                 ThemeMode.DARK -> true
             }
 
+            val initialSystemLocale = remember { Locale.getDefault() }
             val isArabic = when (prefs.language) {
                 AppLanguage.ARABIC -> true
                 AppLanguage.ENGLISH -> false
-                AppLanguage.SYSTEM -> Locale.getDefault().language == "ar"
+                AppLanguage.SYSTEM -> initialSystemLocale.language == "ar"
             }
 
-            val localizedContext = remember(baseContext, prefs.language) {
-                createLocalizedContext(baseContext, prefs.language)
+            val localizedContext = remember(baseContext, prefs.language, initialSystemLocale) {
+                createLocalizedContext(baseContext, prefs.language, initialSystemLocale)
             }
             val layoutDirection = if (isArabic) LayoutDirection.Rtl else LayoutDirection.Ltr
 
@@ -203,9 +204,15 @@ private fun AuthGatedRoot(
     }
 }
 
-private fun createLocalizedContext(base: Context, language: AppLanguage): Context {
-    if (language == AppLanguage.SYSTEM) return base
-    val locale = Locale.forLanguageTag(language.code)
+private fun createLocalizedContext(
+    base: Context,
+    language: AppLanguage,
+    systemFallbackLocale: Locale
+): Context {
+    val locale = when (language) {
+        AppLanguage.SYSTEM -> systemFallbackLocale
+        AppLanguage.ENGLISH, AppLanguage.ARABIC -> Locale.forLanguageTag(language.code)
+    }
     Locale.setDefault(locale)
     val config = Configuration(base.resources.configuration)
     config.setLocale(locale)

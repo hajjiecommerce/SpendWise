@@ -5,12 +5,15 @@ import android.content.Intent
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.data.remote.CustomAiApiClient
 import com.example.data.service.FinancialBackupService
+import com.example.domain.model.ApiProviderMode
 import com.example.domain.model.ThemeMode
 import com.example.domain.model.UserPreferences
 import com.example.domain.repository.BudgetRepository
 import com.example.domain.repository.ExpenseRepository
 import com.example.domain.repository.PreferencesRepository
+import com.example.util.ApiSecurityValidator
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -70,6 +73,39 @@ class SettingsViewModel(
     fun setBiometricLock(enabled: Boolean) {
         viewModelScope.launch { preferencesRepository.updateBiometricLock(enabled) }
     }
+
+    fun saveApiConfig(
+        mode: ApiProviderMode,
+        apiKey: String,
+        baseUrl: String,
+        model: String
+    ) {
+        viewModelScope.launch {
+            val cleanBase = ApiSecurityValidator.normalizeBaseUrl(
+                baseUrl,
+                UserPreferences.DEFAULT_OPENAI_BASE_URL
+            )
+            preferencesRepository.updateApiConfig(mode, apiKey.trim(), cleanBase, model.trim())
+        }
+    }
+
+    fun clearApiConfig() {
+        viewModelScope.launch {
+            preferencesRepository.updateApiConfig(
+                mode = ApiProviderMode.BUILT_IN_AI,
+                apiKey = "",
+                baseUrl = UserPreferences.DEFAULT_OPENAI_BASE_URL,
+                model = ""
+            )
+        }
+    }
+
+    suspend fun testApiConnection(
+        mode: ApiProviderMode,
+        apiKey: String,
+        baseUrl: String,
+        model: String
+    ): Result<String> = CustomAiApiClient.testConnection(mode, apiKey, baseUrl, model)
 
     fun suggestedBackupFileName(): String = backupService.suggestedBackupFileName()
 

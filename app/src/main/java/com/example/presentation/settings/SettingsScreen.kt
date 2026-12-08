@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.CurrencyExchange
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.Fingerprint
+import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Notifications
@@ -80,10 +81,14 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.fragment.app.FragmentActivity
 import com.example.R
+import com.example.domain.model.ApiProviderMode
 import com.example.domain.model.AppLanguage
 import com.example.domain.model.CurrencyCatalog
 import com.example.domain.model.ThemeMode
+import com.example.presentation.components.ApiConfigBottomSheet
 import com.example.presentation.components.CurrencyPickerSheet
+import com.example.presentation.components.LanguageSwitcherSelector
+import com.example.util.ApiSecurityValidator
 import com.example.util.BiometricAvailability
 import com.example.util.BiometricLockHelper
 import com.example.util.NotificationHelper
@@ -118,6 +123,7 @@ fun SettingsScreen(
     var showPinDialog by remember { mutableStateOf(false) }
     var showClearConfirm by remember { mutableStateOf(false) }
     var showEnrollPromptDialog by remember { mutableStateOf(false) }
+    var showApiConfigSheet by remember { mutableStateOf(false) }
 
     val exportSuccessMsg = stringResource(R.string.export_success)
     val exportErrorMsg = stringResource(R.string.export_error)
@@ -126,6 +132,8 @@ fun SettingsScreen(
     val biometricConfirmTitle = stringResource(R.string.settings_biometric)
     val biometricConfirmSubtitle = stringResource(R.string.settings_biometric_confirm)
     val biometricUnavailableMsg = stringResource(R.string.lock_biometric_unavailable)
+    val apiSavedMsg = stringResource(R.string.api_saved_msg)
+    val apiClearedMsg = stringResource(R.string.api_cleared_msg)
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -182,6 +190,27 @@ fun SettingsScreen(
                 showCurrencySheet = false
             },
             onDismiss = { showCurrencySheet = false }
+        )
+    }
+
+    if (showApiConfigSheet) {
+        ApiConfigBottomSheet(
+            currentMode = prefs.apiProviderMode,
+            currentApiKey = prefs.customApiKey,
+            currentBaseUrl = prefs.customApiBaseUrl,
+            currentModel = prefs.customApiModel,
+            onSave = { mode, key, baseUrl, model ->
+                viewModel.saveApiConfig(mode, key, baseUrl, model)
+                Toast.makeText(context, apiSavedMsg, Toast.LENGTH_SHORT).show()
+            },
+            onClear = {
+                viewModel.clearApiConfig()
+                Toast.makeText(context, apiClearedMsg, Toast.LENGTH_SHORT).show()
+            },
+            onTestConnection = { mode, key, baseUrl, model ->
+                viewModel.testApiConnection(mode, key, baseUrl, model)
+            },
+            onDismiss = { showApiConfigSheet = false }
         )
     }
 
@@ -459,22 +488,11 @@ fun SettingsScreen(
                                 )
                             }
                             Spacer(Modifier.height(10.dp))
-                            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                                val langs = listOf(
-                                    AppLanguage.SYSTEM to R.string.lang_system,
-                                    AppLanguage.ENGLISH to R.string.lang_english,
-                                    AppLanguage.ARABIC to R.string.lang_arabic
-                                )
-                                langs.forEachIndexed { idx, (lang, resId) ->
-                                    SegmentedButton(
-                                        selected = prefs.language == lang,
-                                        onClick = { viewModel.setLanguage(lang.code) },
-                                        shape = SegmentedButtonDefaults.itemShape(idx, langs.size)
-                                    ) {
-                                        Text(stringResource(resId), maxLines = 1)
-                                    }
-                                }
-                            }
+                            LanguageSwitcherSelector(
+                                currentLanguage = prefs.language,
+                                onLanguageSelected = { lang -> viewModel.setLanguage(lang.code) },
+                                includeSystemOption = true
+                            )
                         }
                     }
                 }
@@ -715,6 +733,48 @@ fun SettingsScreen(
                             )
                         }
                     }
+                }
+            }
+
+            // API & Integrations
+            item {
+                Text(
+                    text = stringResource(R.string.settings_api_section),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(horizontal = 4.dp)
+                )
+            }
+            item {
+                Card(
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                ) {
+                    val providerLabel = when (prefs.apiProviderMode) {
+                        ApiProviderMode.BUILT_IN_AI -> stringResource(R.string.api_mode_builtin)
+                        ApiProviderMode.CUSTOM_GEMINI -> stringResource(R.string.api_mode_gemini)
+                        ApiProviderMode.CUSTOM_OPENAI -> stringResource(R.string.api_mode_openai)
+                    }
+                    val apiSubtitle = if (
+                        prefs.apiProviderMode == ApiProviderMode.BUILT_IN_AI ||
+                        prefs.customApiKey.isBlank()
+                    ) {
+                        stringResource(R.string.settings_api_builtin_desc)
+                    } else {
+                        stringResource(
+                            R.string.settings_api_custom_desc,
+                            providerLabel,
+                            ApiSecurityValidator.maskApiKey(prefs.customApiKey)
+                        )
+                    }
+                    SettingsRowItem(
+                        icon = Icons.Rounded.Key,
+                        title = stringResource(R.string.settings_api_title),
+                        subtitle = apiSubtitle,
+                        onClick = { showApiConfigSheet = true },
+                        modifier = Modifier.testTag("api_config_setting_row")
+                    )
                 }
             }
 

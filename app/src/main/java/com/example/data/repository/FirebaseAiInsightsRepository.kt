@@ -1,7 +1,10 @@
 package com.example.data.repository
 
 import android.util.Log
+import com.example.data.remote.CustomAiApiClient
+import com.example.domain.model.ApiProviderMode
 import com.example.domain.repository.InsightsRepository
+import com.example.domain.repository.PreferencesRepository
 import com.google.firebase.Firebase
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
@@ -16,6 +19,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.withTimeout
 import org.json.JSONObject
 
@@ -41,7 +45,9 @@ private val TRANSIENT_SERVER_ERROR_PHRASES = listOf(
  * Firebase AI Logic repository generating personalized spending insights using Gemini
  * with ThinkingConfig, structured JSON output, streaming, and transient failover.
  */
-class FirebaseAiInsightsRepository : InsightsRepository {
+class FirebaseAiInsightsRepository(
+    private val preferencesRepository: PreferencesRepository? = null
+) : InsightsRepository {
 
     private val insightsSchema = Schema.obj(
         properties = mapOf(
@@ -111,6 +117,20 @@ class FirebaseAiInsightsRepository : InsightsRepository {
         summaryPrompt: String,
         isArabic: Boolean
     ): Result<List<String>> {
+        val prefs = preferencesRepository?.preferencesFlow?.firstOrNull()
+        if (prefs != null &&
+            prefs.apiProviderMode != ApiProviderMode.BUILT_IN_AI &&
+            prefs.customApiKey.isNotBlank()
+        ) {
+            return CustomAiApiClient.generateSpendingTips(
+                mode = prefs.apiProviderMode,
+                apiKey = prefs.customApiKey,
+                baseUrl = prefs.customApiBaseUrl,
+                model = prefs.customApiModel,
+                summaryPrompt = summaryPrompt
+            )
+        }
+
         return try {
             val jsonString = runWithFallback { model ->
                 val buffer = StringBuilder()

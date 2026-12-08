@@ -19,6 +19,13 @@ enum class AppLanguage(val code: String) {
     }
 }
 
+/** AI & API integration mode: built-in Firebase AI Logic or user-supplied API key. */
+enum class ApiProviderMode {
+    BUILT_IN_AI,
+    CUSTOM_GEMINI,
+    CUSTOM_OPENAI
+}
+
 /**
  * User preferences persisted locally in Jetpack DataStore.
  */
@@ -33,5 +40,15 @@ data class UserPreferences(
     val pinLockEnabled: Boolean = false,
     val pinCode: String = "",
     val biometricEnabled: Boolean = false,
-    val lastBudgetAlertMonthKey: String = ""
-)
+    val lastBudgetAlertMonthKey: String = "",
+    val apiProviderMode: ApiProviderMode = ApiProviderMode.BUILT_IN_AI,
+    val customApiKey: String = "",
+    val customApiBaseUrl: String = DEFAULT_OPENAI_BASE_URL,
+    val customApiModel: String = ""
+) {
+    companion object {
+        const val DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+        const val DEFAULT_OPENAI_BASE_URL = "https://api.openai.com/v1"
+        const val DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
+    }
+}

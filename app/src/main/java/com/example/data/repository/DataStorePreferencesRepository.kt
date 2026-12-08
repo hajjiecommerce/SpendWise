@@ -8,9 +8,11 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.domain.model.ApiProviderMode
 import com.example.domain.model.AppLanguage
 import com.example.domain.model.ThemeMode
 import com.example.domain.model.UserPreferences
+import com.example.domain.repository.ApiProviderModeProxy
 import com.example.domain.repository.PreferencesRepository
 import com.example.domain.repository.ThemeModeProxy
 import com.example.util.PinSecurityHelper
@@ -40,6 +42,10 @@ class DataStorePreferencesRepository(
         val LAST_BUDGET_ALERT_MONTH = stringPreferencesKey("last_budget_alert_month")
         val WIDGET_TODAY_TOTAL = stringPreferencesKey("widget_today_total")
         val WIDGET_CURRENCY_CODE = stringPreferencesKey("widget_currency_code")
+        val API_PROVIDER_MODE = stringPreferencesKey("api_provider_mode")
+        val CUSTOM_API_KEY = stringPreferencesKey("custom_api_key")
+        val CUSTOM_API_BASE_URL = stringPreferencesKey("custom_api_base_url")
+        val CUSTOM_API_MODEL = stringPreferencesKey("custom_api_model")
     }
 
     override val preferencesFlow: Flow<UserPreferences> =
@@ -56,7 +62,13 @@ class DataStorePreferencesRepository(
                 pinLockEnabled = prefs[Keys.PIN_LOCK_ENABLED] ?: false,
                 pinCode = prefs[Keys.PIN_CODE] ?: "",
                 biometricEnabled = prefs[Keys.BIOMETRIC_ENABLED] ?: false,
-                lastBudgetAlertMonthKey = prefs[Keys.LAST_BUDGET_ALERT_MONTH] ?: ""
+                lastBudgetAlertMonthKey = prefs[Keys.LAST_BUDGET_ALERT_MONTH] ?: "",
+                apiProviderMode = ApiProviderMode.entries.firstOrNull {
+                    it.name == prefs[Keys.API_PROVIDER_MODE]
+                } ?: ApiProviderMode.BUILT_IN_AI,
+                customApiKey = prefs[Keys.CUSTOM_API_KEY] ?: "",
+                customApiBaseUrl = prefs[Keys.CUSTOM_API_BASE_URL] ?: UserPreferences.DEFAULT_OPENAI_BASE_URL,
+                customApiModel = prefs[Keys.CUSTOM_API_MODEL] ?: ""
             )
         }
 
@@ -115,6 +127,20 @@ class DataStorePreferencesRepository(
             .putString("today_total", formattedTodayTotal)
             .putString("currency_code", currencyCode)
             .apply()
+    }
+
+    override suspend fun updateApiConfig(
+        mode: ApiProviderModeProxy,
+        apiKey: String,
+        baseUrl: String,
+        model: String
+    ) {
+        context.spendWiseDataStore.edit {
+            it[Keys.API_PROVIDER_MODE] = mode.name
+            it[Keys.CUSTOM_API_KEY] = apiKey.trim()
+            it[Keys.CUSTOM_API_BASE_URL] = baseUrl.trim()
+            it[Keys.CUSTOM_API_MODEL] = model.trim()
+        }
     }
 
     override suspend fun clearPreferences() {

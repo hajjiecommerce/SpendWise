@@ -172,4 +172,29 @@
     <string name="notif_reminder_body">Keep your budget on track by recording today\'s purchases.</string>
     <string name="retry">Retry</string>
     <string name="developer_footer">Developed by شادي سامي حجي • Chadihajji@gmail.com</string>
+    <string name="cd_switch_to_arabic">Switch app language to Arabic</string>
+    <string name="cd_switch_to_english">Switch app language to English</string>
+
+    <!-- API & Integrations -->
+    <string name="settings_api_section">API &amp; Integrations</string>
+    <string name="settings_api_title">AI Provider &amp; API Key</string>
+    <string name="settings_api_builtin_desc">Using built-in Firebase AI (no key required)</string>
+    <string name="settings_api_custom_desc">%1$s • Key: %2$s</string>
+    <string name="api_sheet_title">API Configuration</string>
+    <string name="api_provider_label">Select Provider</string>
+    <string name="api_mode_builtin">Built-in AI</string>
+    <string name="api_mode_gemini">Gemini API</string>
+    <string name="api_mode_openai">OpenAI API</string>
+    <string name="api_builtin_info">SpendWise runs AI spending insights automatically using Firebase App Check attestation—no personal API key is needed unless you choose a custom provider.</string>
+    <string name="api_key_label">API Key</string>
+    <string name="api_base_url_label">HTTPS Base URL</string>
+    <string name="api_model_label">Model Name (Optional)</string>
+    <string name="api_invalid_https_url">Enter a valid public https:// URL</string>
+    <string name="api_local_privacy_note">Stored locally on this device only and excluded from backups.</string>
+    <string name="api_test_connection">Test Connection</string>
+    <string name="api_testing">Testing…</string>
+    <string name="api_remove_key">Remove Key</string>
+    <string name="api_saved_msg">API settings updated</string>
+    <string name="api_cleared_msg">Reverted to built-in AI</string>
+    <string name="api_toggle_key_visibility">Toggle API key visibility</string>
 </resources>

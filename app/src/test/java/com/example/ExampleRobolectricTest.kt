@@ -2,6 +2,8 @@ package com.example
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -114,5 +116,69 @@ class ExampleRobolectricTest {
         assertEquals(true, com.example.util.PinSecurityHelper.hasConfiguredPin(hashed))
         assertEquals(true, com.example.util.PinSecurityHelper.verifyPin(rawPin, hashed))
         assertEquals(false, com.example.util.PinSecurityHelper.verifyPin("0000", hashed))
+    }
+
+    @Test
+    fun `language preference persists across repository reads and resolves localized resources`() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val repo = com.example.data.repository.DataStorePreferencesRepository(context)
+
+        repo.updateLanguage(com.example.domain.model.AppLanguage.ARABIC.code)
+        val savedArabic = repo.preferencesFlow.first()
+        assertEquals(com.example.domain.model.AppLanguage.ARABIC, savedArabic.language)
+
+        val arConfig = android.content.res.Configuration(context.resources.configuration).apply {
+            setLocale(java.util.Locale.forLanguageTag("ar"))
+        }
+        val arContext = context.createConfigurationContext(arConfig)
+        assertEquals("الرئيسية", arContext.getString(R.string.nav_dashboard))
+
+        repo.updateLanguage(com.example.domain.model.AppLanguage.ENGLISH.code)
+        val savedEnglish = repo.preferencesFlow.first()
+        assertEquals(com.example.domain.model.AppLanguage.ENGLISH, savedEnglish.language)
+
+        val enConfig = android.content.res.Configuration(context.resources.configuration).apply {
+            setLocale(java.util.Locale.forLanguageTag("en"))
+        }
+        val enContext = context.createConfigurationContext(enConfig)
+        assertEquals("Dashboard", enContext.getString(R.string.nav_dashboard))
+    }
+
+    @Test
+    fun `api security validator enforces safe https urls and masks keys`() {
+        assertEquals(true, com.example.util.ApiSecurityValidator.isSafeHttpsEndpoint("https://api.openai.com/v1"))
+        assertEquals(false, com.example.util.ApiSecurityValidator.isSafeHttpsEndpoint("http://api.openai.com/v1"))
+        assertEquals(false, com.example.util.ApiSecurityValidator.isSafeHttpsEndpoint("https://localhost:8080"))
+        assertEquals(false, com.example.util.ApiSecurityValidator.isSafeHttpsEndpoint("https://127.0.0.1/api"))
+        assertEquals(false, com.example.util.ApiSecurityValidator.isSafeHttpsEndpoint("https://169.254.169.254/latest"))
+        assertEquals(false, com.example.util.ApiSecurityValidator.isSafeHttpsEndpoint("https://192.168.1.50"))
+        assertEquals("sk-1••••7890", com.example.util.ApiSecurityValidator.maskApiKey("sk-1234567890"))
+    }
+
+    @Test
+    fun `custom api config persists and clears cleanly in DataStore`() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val repo = com.example.data.repository.DataStorePreferencesRepository(context)
+
+        repo.updateApiConfig(
+            mode = com.example.domain.model.ApiProviderMode.CUSTOM_GEMINI,
+            apiKey = "test-user-key-9999",
+            baseUrl = "https://api.openai.com/v1",
+            model = "gemini-2.5-flash"
+        )
+        val saved = repo.preferencesFlow.first()
+        assertEquals(com.example.domain.model.ApiProviderMode.CUSTOM_GEMINI, saved.apiProviderMode)
+        assertEquals("test-user-key-9999", saved.customApiKey)
+        assertEquals("gemini-2.5-flash", saved.customApiModel)
+
+        repo.updateApiConfig(
+            mode = com.example.domain.model.ApiProviderMode.BUILT_IN_AI,
+            apiKey = "",
+            baseUrl = com.example.domain.model.UserPreferences.DEFAULT_OPENAI_BASE_URL,
+            model = ""
+        )
+        val cleared = repo.preferencesFlow.first()
+        assertEquals(com.example.domain.model.ApiProviderMode.BUILT_IN_AI, cleared.apiProviderMode)
+        assertEquals("", cleared.customApiKey)
     }
 }
